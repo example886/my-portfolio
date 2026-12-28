@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOUVIL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+NOUVIL
+</div>
+
+<div class="search-box">
+<input id="search-input" type="text" placeholder="Search...">
+<button type="button" onclick="clearSearch()">🔍</button>
+</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html" class="active">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="signin.html" class="sign-in">Sign Up</a></li>
+</ul>
+</nav>
+
+
+<div class="hero">
+<h1>About Us</h1>
+<p>This page contains information about us.</p>
+</div>
+
+
+<div class="tilt-scene">
+<div class="tilt-card" id="tiltCard">
+<div class="tilt-gloss"></div>
+
+<div class="tilt-content">
+<div class="tilt-icon">&#9775;</div>
+<p class="tilt-title">NOUVIL ✦</p>
+<p class="tilt-sub">Hover to tilt</p>
+</div>
+
+</div>
+</div>
+
+
+
+<div class="fg-section">
+
+<div class="fg-header">
+
+<h2 class="fg-section-title">
+NOUVIL ✦ Everything you need
+</h2>
+
+<p class="fg-sub">
+Ship faster with components that actually look good.
+</p>
+
+</div>
+
+
+<div class="fg-grid">
+
+
+<div class="fg-cell">
+<div class="fg-section-icon">⚡</div>
+<h3 class="fg-ct">Lightning Fast</h3>
+<p class="fg-cd">Copy-paste in seconds. Zero config needed.</p>
+</div>
+
+
+<div class="fg-cell">
+<div class="fg-section-icon">🎨</div>
+<h3 class="fg-ct">Designer Quality</h3>
+<p class="fg-cd">Crafted by designers, built for developers.</p>
+</div>
+
+
+<div class="fg-cell">
+<div class="fg-section-icon">🔒</div>
+<h3 class="fg-ct">Fully Licensed</h3>
+<p class="fg-cd">Use in personal and commercial projects.</p>
+</div>
+
+
+<div class="fg-cell">
+<div class="fg-section-icon">🔧</div>
+<h3 class="fg-ct">Customisable</h3>
+<p class="fg-cd">Plain HTML & CSS — tweak anything.</p>
+</div>
+
+
+<div class="fg-cell">
+<div class="fg-section-icon">🌎</div>
+<h3 class="fg-ct">Framework Free</h3>
+<p class="fg-cd">Works in React, Vue, Svelte, or plain HTML.</p>
+</div>
+
+
+<div class="fg-cell">
+<div class="fg-section-icon">★</div>
+<h3 class="fg-ct">Always Growing</h3>
+<p class="fg-cd">New components added every week.</p>
+</div>
+
+
+</div>
+</div>
+
+
+
+<div class="fg-area">
+
+<div class="fg-card">
+
+<div class="fg-bg"></div>
+
+<div class="fg-content">
+<span class="fg-icon">✦</span>
+<h3 class="fg-title">NOUVIL ✦</h3>
+<p class="fg-desc">Frosted glass reveal on hover</p>
+</div>
+
+<div class="fg-overlay"></div>
+
+</div>
+
+
+
+<div class="fg-card">
+
+<div class="fg-bg fg-bg2"></div>
+
+<div class="fg-content">
+<span class="fg-icon">⚡</span>
+<h3 class="fg-title">NOUVIL ✦</h3>
+<p class="fg-desc">Pure CSS · No JavaScript</p>
+</div>
+
+<div class="fg-overlay"></div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function clearSearch(){
+document.getElementById("search-input").value="";
+}
+
+
+const card=document.getElementById('tiltCard');
+
+card.addEventListener('mousemove',e=>{
+
+const r=card.getBoundingClientRect();
+const cx=r.left+r.width/2;
+const cy=r.top+r.height/2;
+
+const dx=(e.clientX-cx)/(r.width/2);
+const dy=(e.clientY-cy)/(r.height/2);
+
+
+card.style.transform=
+'perspective(600px) rotateY('+dx*16+'deg) rotateX('+(-dy*16)+'deg) scale(1.04)';
+
+
+card.querySelector('.tilt-gloss').style.background=
+'radial-gradient(circle at '+(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px,rgba(255,255,255,0.18) 0%,transparent 65%)';
+
+});
+
+
+card.addEventListener('mouseleave',()=>{
+
+card.style.transform=
+'perspective(600px) rotateY(0) rotateX(0) scale(1)';
+
+card.querySelector('.tilt-gloss').style.background='none';
+
+});
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOUVIL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<div class="logo">NOUVIL</div>
+
+<div class="search-box">
+<input id="search-input" type="text" placeholder="Search...">
+<button type="button" onclick="clearSearch()">🔍</button>
+</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html" class="active">Services</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="signin.html" class="sign-in">Sign Up</a></li>
+</ul>
+</nav>
+
+
+<div class="hero">
+<h1>Our Services</h1>
+<p>Here you can see our services.</p>
+</div>
+
+
+<div class="tw-area">
+<div class="tw-terminal">
+<div class="tw-bar">
+<span class="tw-dot tw-r"></span>
+<span class="tw-dot tw-y"></span>
+<span class="tw-dot tw-g"></span>
+<span class="tw-bar-label">NOUVIL ✦</span>
+</div>
+
+<div class="tw-body">
+<div class="tw-prompt">
+<span class="tw-chevron">❯</span>
+<span id="twTyped"></span>
+<span class="tw-cursor" id="twCursor">|</span>
+</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="qc-card">
+<div class="qc-quote">“</div>
+<p class="qc-text">"NOUVIL ✦ — Where modern design meets innovation to create an unforgettable experience."</p>
+<p class="qc-author">— Dr. Mohamed Harby</p>
+</div>
+
+
+<div class="rate-page">
+<div class="rate-card">
+
+<div class="rate-product">
+
+<div class="rate-img">
+🎧
+</div>
+
+<div>
+<h3 class="rate-name">NOUVIL ✦</h3>
+<p class="rate-sub">Leave your rating</p>
+</div>
+
+</div>
+
+
+<div class="rate-stars" id="rateStars">
+<span class="star" data-v="1">★</span>
+<span class="star" data-v="2">★</span>
+<span class="star" data-v="3">★</span>
+<span class="star" data-v="4">★</span>
+<span class="star" data-v="5">★</span>
+</div>
+
+
+<p class="rate-msg" id="rateMsg">Tap a star to rate</p>
+
+</div>
+</div>
+
+
+
+<script>
+
+(function(){
+
+var phrases=[
+'Build beautiful UIs.',
+'Copy. Paste. Ship.',
+'No design skills needed.',
+'Framework-free components.',
+'From zero to hero.'
+];
+
+var el=document.getElementById('twTyped');
+var cur=document.getElementById('twCursor');
+
+var pi=0;
+var ci=0;
+var deleting=false;
+var pause=0;
+
+function tick(){
+
+if(pause>0){
+pause--;
+setTimeout(tick,80);
+return;
+}
+
+var full=phrases[pi];
+
+if(!deleting){
+
+el.textContent=full.slice(0,++ci);
+
+if(ci===full.length){
+deleting=true;
+pause=28;
+setTimeout(tick,80);
+return;
+}
+
+setTimeout(tick,55+Math.random()*45);
+
+}else{
+
+el.textContent=full.slice(0,--ci);
+
+if(ci===0){
+deleting=false;
+pi=(pi+1)%phrases.length;
+pause=6;
+setTimeout(tick,80);
+return;
+}
+
+setTimeout(tick,28+Math.random()*20);
+
+}
+
+}
+
+setInterval(function(){
+cur.style.opacity=cur.style.opacity==='0'?'1':'0';
+},530);
+
+tick();
+
+})();
+
+
+
+(function(){
+
+let selected=0;
+
+let msgs=[
+'',
+'Terrible',
+'Poor',
+'Okay',
+'Good',
+'Excellent!'
+];
+
+let stars=Array.from(document.querySelectorAll("#rateStars .star"));
+
+function paint(number){
+
+stars.forEach(function(star){
+
+let value=Number(star.dataset.v);
+
+if(value<=number){
+star.style.color="#c8c8c8";
+}else{
+star.style.color="rgba(255,255,255,0.2)";
+}
+
+star.style.transform=value===number&&number>0?"scale(1.2)":"scale(1)";
+
+});
+
+}
+
+
+stars.forEach(function(star){
+
+star.onmouseover=function(){
+paint(Number(star.dataset.v));
+};
+
+star.onmouseout=function(){
+paint(selected);
+};
+
+star.onclick=function(){
+
+selected=Number(star.dataset.v);
+
+paint(selected);
+
+document.getElementById("rateMsg").textContent=msgs[selected];
+
+};
+
+});
+
+})();
+
+
+function clearSearch(){
+document.getElementById("search-input").value="";
+}
+
+</script>
+
+</body>
+</html>

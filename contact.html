@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOUVIL</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contact.css">
+
+</head>
+
+<body>
+
+
+<nav>
+
+    <div class="logo">NOUVIL</div>
+
+
+    <div class="search-box">
+        <input id="search-input" type="text" placeholder="Search...">
+
+        <button type="button" onclick="clearSearch()">
+            🔍
+        </button>
+    </div>
+
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="signin.html" class="sign-in">Sign Up</a></li>
+    </ul>
+
+</nav>
+
+
+
+<div class="cf-wrap">
+
+
+    <div class="cf-header">
+
+        <h3 class="cf-title">☯ NOUVIL ✦</h3>
+
+        <p class="cf-sub">
+            We'll reply within 24 hours.
+        </p>
+
+    </div>
+
+
+
+    <form class="cf-form" id="cfForm">
+
+
+        <div class="cf-row">
+
+
+            <div class="cf-field">
+
+                <input class="cf-input" id="cfName" type="text" placeholder=" " required>
+
+                <label class="cf-label" for="cfName">
+                    Your name
+                </label>
+
+            </div>
+
+
+
+            <div class="cf-field">
+
+                <input class="cf-input" id="cfEmail" type="email" placeholder=" " required>
+
+                <label class="cf-label" for="cfEmail">
+                    Email address
+                </label>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="cf-field">
+
+            <input class="cf-input" id="cfSubject" type="text" placeholder=" ">
+
+            <label class="cf-label" for="cfSubject">
+                Subject (optional)
+            </label>
+
+        </div>
+
+
+
+
+        <div class="cf-field cf-field-ta">
+
+
+            <textarea 
+            class="cf-input cf-ta" 
+            id="cfMsg" 
+            placeholder=" " 
+            maxlength="400" 
+            required></textarea>
+
+
+            <label class="cf-label" for="cfMsg">
+                Your message
+            </label>
+
+
+            <span class="cf-count" id="cfCount">
+                0 / 400
+            </span>
+
+
+        </div>
+
+
+
+
+        <button class="cf-btn" type="submit">
+
+            <span class="cf-btn-text">
+                Send message
+            </span>
+
+
+            <svg class="cf-arrow" viewBox="0 0 20 20" fill="none">
+
+                <path d="M4 10h12M11 5l5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+            </svg>
+
+
+        </button>
+
+
+    </form>
+
+
+
+
+
+    <div class="cf-success" id="cfSuccess">
+
+
+        <div class="cf-success-icon">
+            ✓
+        </div>
+
+
+        <h3 class="cf-success-title">
+            Message sent!
+        </h3>
+
+
+        <p class="cf-success-sub">
+            Thanks for reaching out. We'll get back to you soon.
+        </p>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+(function(){
+
+
+    const ta = document.getElementById("cfMsg");
+    const ct = document.getElementById("cfCount");
+
+
+    ta.addEventListener("input", function(){
+
+        ct.textContent = ta.value.length + " / 400";
+
+    });
+
+
+
+    document.getElementById("cfForm").addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+
+        this.style.display = "none";
+
+
+        document.getElementById("cfSuccess").style.display = "flex";
+
+
+    });
+
+
+
+})();
+
+
+
+function clearSearch(){
+
+    document.getElementById("search-input").value = "";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

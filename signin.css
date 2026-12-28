@@ -1,0 +1,141 @@
+.lc-page{
+    min-height:calc(100vh - 70px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 0;
+}
+
+.lc-card{
+    width:50vw;
+    min-width:420px;
+    max-width:700px;
+    min-height:55vh;
+    background:#12111e;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:35px;
+    color:#fff;
+    font-family:system-ui,sans-serif;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+
+.lc-logo{
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#e8e8e8,#a0a0a0);
+    border-radius:12px;
+    font-size:1.3rem;
+    margin-bottom:10px;
+}
+
+.lc-title{
+    font-size:1.2rem;
+    font-weight:700;
+    margin:0 0 4px;
+}
+
+.lc-sub{
+    font-size:.8rem;
+    color:rgba(255,255,255,.45);
+    margin:0 0 15px;
+}
+
+.lc-field{
+    margin-bottom:12px;
+}
+
+.lc-label{
+    display:block;
+    font-size:.75rem;
+    font-weight:600;
+    color:rgba(255,255,255,.55);
+    margin-bottom:5px;
+    text-transform:uppercase;
+}
+
+.pass-box{
+    position:relative;
+}
+
+.lc-input{
+    width:100%;
+    padding:10px 13px;
+    box-sizing:border-box;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:10px;
+    color:white;
+    outline:none;
+}
+
+.lc-input:focus{
+    border-color:#aaa;
+}
+
+.lc-input::placeholder{
+    color:rgba(255,255,255,.25);
+}
+
+.lc-eye{
+    position:absolute;
+    right:12px;
+    bottom:11px;
+    background:none;
+    border:none;
+    color:#999;
+    cursor:pointer;
+    font-size:.75rem;
+}
+
+.lc-eye:hover{
+    color:white;
+}
+
+.lc-btn{
+    width:100%;
+    margin-top:5px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#e8e8e8,#a0a0a0);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.lc-btn:hover{
+    opacity:.9;
+}
+
+.lc-footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:.8rem;
+    color:rgba(255,255,255,.45);
+}
+
+.lc-link{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.lc-link:hover{
+    text-decoration:underline;
+}
+
+
+@media(max-width:600px){
+
+.lc-card{
+    width:90%;
+}
+
+}

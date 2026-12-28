@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NOUVIL</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="signin.css">
+<link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">NOUVIL</div>
+
+<div class="search-box">
+<input id="search-input" type="text" placeholder="Search...">
+<button type="button" onclick="clearSearch()">🔍</button>
+</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="#" class="sign-in active" onclick="openLogin();return false;">Sign Up</a></li>
+</ul>
+
+</nav>
+
+
+<!-- LOGIN -->
+
+<div class="lc-page" id="loginBox">
+
+<div class="lc-card">
+
+<div class="lc-logo">&#9775;</div>
+
+<h2 class="lc-title">NOUVIL ✦</h2>
+
+<p class="lc-sub">Sign in to your account</p>
+
+<form onsubmit="clearForm();return false;">
+
+<div class="lc-field">
+<label class="lc-label">Email</label>
+<input class="lc-input" type="email" placeholder="you@example.com">
+</div>
+
+<div class="lc-field pass-box">
+<label class="lc-label">Password</label>
+<input class="lc-input" id="lc-pw" type="password" placeholder="••••••••">
+
+<button type="button" class="lc-eye" onclick="togglePassword()">
+Show
+</button>
+
+</div>
+
+<button class="lc-btn" type="submit">
+Sign in
+</button>
+
+</form>
+
+<p class="lc-footer">
+No account?
+<a class="lc-link" href="#" onclick="openSignup();return false;">
+Sign up free
+</a>
+</p>
+
+</div>
+
+</div>
+
+
+<!-- SIGNUP -->
+
+<div class="signup-container" id="signupBox">
+
+<div class="demo">
+
+<p class="label">
+☯ NOUVIL ✦
+<br>
+<br>
+Continue with
+</p>
+
+<div class="btns">
+
+<button class="btn google">
+Google
+</button>
+
+<button class="btn github">
+GitHub
+</button>
+
+<button class="btn twitter">
+X (Twitter)
+</button>
+
+</div>
+
+<div class="divider">
+<span>or</span>
+</div>
+
+<input class="input" type="email" placeholder="name@company.com">
+
+<button class="btn-email" onclick="backLogin()">
+Continue with email →
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function clearForm(){
+document.querySelectorAll(".lc-input").forEach(input=>{
+input.value="";
+});
+}
+
+function clearSearch(){
+document.getElementById("search-input").value="";
+}
+
+function togglePassword(){
+
+let input=document.getElementById("lc-pw");
+let button=document.querySelector(".lc-eye");
+
+if(input.type==="password"){
+input.type="text";
+button.textContent="Hide";
+}else{
+input.type="password";
+button.textContent="Show";
+}
+
+}
+
+function openLogin(){
+document.getElementById("loginBox").style.display="flex";
+document.getElementById("signupBox").style.display="none";
+}
+
+function openSignup(){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("signupBox").style.display="flex";
+}
+
+function backLogin(){
+openLogin();
+}
+
+window.onload=function(){
+openLogin();
+}
+
+</script>
+
+</body>
+</html>

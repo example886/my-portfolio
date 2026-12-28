@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOUVIL</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">NOUVIL</div>
+
+    <div class="search-box">
+        <input id="search-input" type="text" placeholder="Search...">
+        <button onclick="clearSearch()">
+            🔍
+        </button>
+    </div>
+
+    <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="signin.html" class="sign-in">Sign Up</a></li>
+    </ul>
+
+</nav>
+
+
+<div class="hero">
+
+    <h1>Home Page</h1>
+    <p>Welcome to my website.</p>
+
+</div>
+
+
+<section class="books">
+
+    <div class="book-card">
+
+        <img src="https://picsum.photos/300/400?random=1" alt="Book">
+
+        <h3>The Future</h3>
+
+        <p>Discover new ideas and knowledge.</p>
+
+        <button>Read More</button>
+
+    </div>
+
+
+    <div class="book-card">
+
+        <img src="https://picsum.photos/300/400?random=2" alt="Book">
+
+        <h3>Modern Life</h3>
+
+        <p>A journey through creativity.</p>
+
+        <button>Read More</button>
+
+    </div>
+
+
+    <div class="book-card">
+
+        <img src="https://picsum.photos/300/400?random=3" alt="Book">
+
+        <h3>Deep Thinking</h3>
+
+        <p>Learn how great minds work.</p>
+
+        <button>Read More</button>
+
+    </div>
+
+
+</section>
+
+
+<script>
+function clearSearch() {
+    document.getElementById("search-input").value = "";
+}
+</script>
+
+
+
+
+</body>
+
+</html>
